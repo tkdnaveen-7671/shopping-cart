@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            create account page
+        </title>
+        <link rel="icon" href="logo.png" type="image"/>
+    </head>
+    <style>
+        
+        body{
+            font-family: arial;
+            text-align: center;
+            margin-top: 200px;
+            background-image: url(bg1.png);
+        }
+        .submit{
+            background-color: red;
+            width: 120px;
+            margin-top: 20px;
+            cursor: pointer;
+            margin-left: 4px;
+            font-weight: bold
+        }
+
+.form-box{ 
+
+
+    font-family: Arial;
+    width: 500px;
+    height: 400px;
+    background-image: url(bg1.png );
+    margin-left: 550px;
+    border-radius: 30px;
+    border-color: black;
+    font-weight: bold;
+    box-shadow: 0 0 15px rgb(226, 4, 4);
+padding: 25px;
+
+    
+
+}
+
+        input{
+     padding: 8px;
+     margin:6px
+     
+     }
+     .form-box h1{
+        margin-top:10px;
+        background-color: red;
+        
+        color: black;
+        text-align: center;
+        font-weight: bold;
+       
+     }
+     label{
+        color: red;
+        text-align: center;
+        margin-top: 20px;
+        font-family: Arial;
+        font-weight: bold;
+        font-style: italic;
+        
+
+     }
+
+    </style>
+    <body>
+        <form class="form-box">
+            <h1> Creating a New account
+                
+            </h1>
+            
+            <label style="color:red; font-size: 19px; font-weight: bold ; margin-top: 10px;">
+                ENTER NAME:
+                <input type="text" placeholder = "name"/> <br>
+            </label>
+            <label style="color:red; font-size: 19px; font-weight: bold; margin-top: 10px;">
+                Email Address:
+                <input type="email" placeholder=" emailid"/><br>
+            </label>
+            <label style="color: red; font-size: 19px; font-weight: bold ; margin-top: 10px;">
+                Mobile no :
+                <input type="text" placeholder = "phone number"/><br>
+            </label>
+            <label style="color:red; font-size: 19px; font-weight: bold; margin-top: 20px;">
+                Create password:
+                <input type="password" id="psd" placeholder="password"/><br>
+            
+            </label>
+            <label style="font-weight: bold;"> Re-Enter  password:
+                <input type="password" placeholder="password">
+            </label><br>
+            <label style="margin-top: 10px;">
+
+                <a href="file:///C:/Users/bandr/OneDrive/Desktop/nani/shoppingcart2%20.html" target="_blank" style="color: red; margin-top: 10px;">
+                    Already have an account / Login
+                </label>
+                        
+                    
+                </a><br>
+                <a href="file:///C:/Users/bandr/OneDrive/Desktop/nani/shoppingcart2%20.html" target="_blank"> 
+                    
+                    <button class="submit" type="button" onclick="createAccount()"> Submit</button>
+                </a>
+            </form>
+            
+
+        <script>
+function createAccount(){
+    alert("created succesful proceed with login");
+
+}
+</script>
+
+    </body>
+    </html>

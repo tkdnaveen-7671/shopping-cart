@@ -1,0 +1,121 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+          <link rel="icon" href="logo.png" type="image"/>
+        <title> login page</title>
+    </head>
+    <style>
+        body{
+            font-family: Arial;
+            text-align : center;
+            margin-top : 175px;
+            background-image: url(bg1.png);
+            justify-content: center;
+            display: flex;
+            height: 100vh;
+            background-size: cover;
+        }
+        .Login-button{
+            background-color:red;
+            color:wheat;
+            padding: 8px 20px;
+        border: none;
+            border-radius: 8px;
+            cursor:pointer;
+          font-weight: bold;
+            margin-top: 15px;
+            
+        }
+        input{
+            padding: 8px;
+                    margin:6px;
+                    width: 120px;
+                    text-align: center;
+                }
+                #msg{
+                    margin-top: 10px;
+                    font-weight: bold;
+                }
+                 .signup {
+    margin-top: 20px;
+    font-size: 15px;
+    
+}
+
+
+.forgot{
+    margin-top: 20px;
+
+    font-size: 15px;
+}
+a{
+    color: red;
+    text-decoration: none;
+    font-weight: bold;
+}
+a:hover{
+    text-decoration: underline;
+}
+                    .form-box{
+                        
+                        background-image: url(bg1.png);
+                        
+                        width: 320px;
+                        height: 400px;
+                        padding: 30px;
+                        border-radius: 15px;
+                        box-shadow: 0 0 15px rgb(236, 4, 4)  ;
+                        text-align: center;
+                       
+                        
+                    }
+                    .form-box h2{
+                        background-color: red;
+                        color: white;
+                       padding: 8px;
+                       border-radius: 5px;
+                    
+                    }
+                    </style>
+                    
+                    <body style="background-color:white";>
+                        <form class="form-box" onsubmit="return false">
+                            <h2> Form page</h2>
+
+                                <input  type = "text" id="username"  placeholder= "username"    ><br><br>
+                                
+                                <input   type="password" id="password" placeholder="password" ><br><br>
+                            
+                                
+                                <input  type="email" id="email" placeholder="emailid"><br>
+                            
+                            <div class="signup" >
+                                    <a href="shoppingcart1 .html" >Create account / Sign up</a>
+                                </div>
+                                <div class="forgot">
+                                    <a href="shoppingcart4.html">Forgot password?</a><br>
+                                </div>
+                               
+                                    <button class="Login-button" type="button" onclick="login()">login</button>
+                            
+                                
+                                <p id="msg"></p>
+                            
+                        </form>
+                        <script>
+function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    
+    if(user === "tkd-naveen" && pass === "24ag1a05be") {
+        alert("Login Successful");
+        window.location.href = "shoppingcart3.html";
+    } else {
+        alert("Invalid Username or Password");
+    }
+}
+</script>
+
+                        </body>
+                    </html>

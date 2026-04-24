@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!--what ever we have in this section will not show in browser here we find meta data,, links-->
+    <title> home page
+        </title>
+          <link rel="icon" href="logo.png" type="image"/>
+        <!--above title element will show on browser tabl-->
+</head>
+<style>
+    .body{
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: wheat;
+    }
+    .product-row{
+     display: flex;
+     gap: 30px;
+     padding: 40px;
+    }
+    .product img{
+        width: 300px;
+        height: 400px;
+        display: block;
+    }
+    .product a{
+        display: block;
+    text-align: center;
+        font-size: 18px;
+        color: purple;
+        font-weight: bold;
+    
+    }
+    .search-box{
+        
+        display: flex;
+margin-left: 40px;
+
+
+
+    }
+    .search-box input{
+        padding: 10px;
+        width:300px;
+        border-radius: 5px 0 0 5px;
+        border: none;
+        
+    }
+    .search-box button{
+        
+        padding: 10px 20px;
+        background-color: red;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        border-radius: 0 5px 5px 0;
+    }
+    .logo {
+        margin-left: 20px;
+    }
+    .logo img{
+        width: 40px;
+        
+
+    }
+.header{
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background-color:black;
+}
+    .small{
+        color:white;
+        font-weight: 12px;
+    }
+    .city{
+        font-weight: bold;
+        color: white
+    }
+    .location{
+margin-left: 80px;
+cursor: pointer;
+        
+    }
+    .cart{
+        margin-left: 30px;
+        font-weight: bold;
+        cursor: pointer;
+        color: white;
+
+    }
+    .language{
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        margin-left: 30px;
+
+    }
+    .orders{
+        color: white;
+        font-weight: bold;
+        margin-left: 30px;
+        cursor: pointer;
+       
+
+    }
+    .login{
+        color: white;
+        margin-left: 30px;
+font-weight: bold;  
+cursor: pointer;  }
+    
+    
+</style>
+
+<body style="background-color: wheat;">
+  
+<div class="header">
+
+    <div class="logo" >
+        <img src="logo.png" alt="logo">
+    </div>
+
+    <div class="location" onclick="changelocation()" id="locationText" >
+        <div class="small">Deliver to</div>
+        <div class="city"> Hyderabad 500039</div>
+    </div>
+    
+    
+    <div class="search-box">
+    <input type="text" id="search" placeholder=" 🔍search products">
+        <button type="button"   onclick="searchItem()">Search</button>
+    </div>
+    <div class="language" onclick="changeLanguage()">eng  </div>
+<div class="orders" onclick="openOrders()">
+    Orders & returns
+</div>
+    
+<div class="cart" onclick="openCart()">
+    🛒Cart
+</div>
+<div class="login"onclick="login()">
+    LOGIN
+</div>
+</div>
+
+    
+    <div class="product-row">
+        <div class="product">
+            <a href="shoppingcart 5.html">
+            <img src="mobile.png">
+                Mobiles
+            </a>
+        </div>
+        <div class="product">
+            <a href="shoppingcart 6.html">
+            <img src="watches.png">
+                Watches
+            </a>
+        </div>
+                                    
+                                  
+        
+  <script>
+
+// ===== PAGE LOAD =====
+window.onload = function () {
+    loadSavedLocation();
+    loadSavedLanguage();
+};
+
+// ===== LOCATION =====
+function changelocation() {
+    let place = prompt("Enter your delivery location:");
+
+    if (place && place.trim() !== "") {
+        place = place.trim();
+
+        document.getElementById("locationText").innerHTML =
+            '<div class="small">Deliver to</div>' +
+            '<div class="city">' + place + '</div>';
+
+        // Save to browser
+        localStorage.setItem("userLocation", place);
+    }
+}
+
+function loadSavedLocation() {
+    let saved = localStorage.getItem("userLocation");
+    if (saved) {
+        document.getElementById("locationText").innerHTML =
+            '<div class="small">Deliver to</div>' +
+            '<div class="city">' + saved + '</div>';
+    }
+}
+
+// ===== SEARCH =====
+function searchItem() {
+    let value = document.getElementById("search").value.trim().toLowerCase();
+
+    if (value === "") {
+        alert("Please enter a product name.");
+        return;
+    }
+
+    if (value.includes("mobile")) {
+        window.location.href = "shoppingcart 5.html";
+    } 
+    else if (value.includes("watch")) {
+        window.location.href = "shoppingcart 6.html";
+    } 
+    else {
+        alert("No results found for: " + value);
+    }
+}
+
+// ===== LOGIN =====
+function login() {
+    alert("Redirecting to login page...");
+    // Example:
+    // window.location.href = "login.html";
+}
+
+// ===== CART =====
+function openCart() {
+    alert("Cart page coming soon.");
+}
+
+// ===== ORDERS =====
+function openOrders() {
+    alert("Orders page coming soon.");
+}
+
+// ===== LANGUAGE =====
+function changeLanguage() {
+    let lang = prompt("Enter language (ENG / HIN / TEL):");
+
+    if (lang && lang.trim() !== "") {
+        lang = lang.toUpperCase();
+        document.querySelector(".language").innerText = lang;
+
+        // Save language
+        localStorage.setItem("userLanguage", lang);
+    }
+}
+
+function loadSavedLanguage() {
+    let savedLang = localStorage.getItem("userLanguage");
+    if (savedLang) {
+        document.querySelector(".language").innerText = savedLang;
+    }
+}
+
+</script>
+
+
+    
+</body>
+</html>

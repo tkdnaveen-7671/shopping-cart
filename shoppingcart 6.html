@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="icon" href="logo.png" type="image"/>
+    <title> watches</title>
+</head>
+
+      <style> 
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: wheat;
+        
+        margin-top: 0;
+
+    }
+    
+        .order-button{
+            background-color:yellow;
+            border-radius: 5px;
+            color: black;
+             height: 50px;
+        width: 120px;
+        cursor: pointer;
+        margin-top: 8px;
+        border: none;
+        font-weight: bold;
+        }
+       .add-to-cart {
+        background-color: white;
+        border-radius: 5px;
+        border: 2px solid black;
+        color: black;
+        margin-top: 5px;
+        height: 40px;
+        width: 120px;
+        margin-top: 8px;
+        cursor: pointer;
+        
+         
+     
+
+}
+.header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background-color:black;
+}
+
+        .product-row{
+            gap: 16px;
+            display: flex;
+            padding: 20px;
+            overflow-x: auto;
+        }
+        .product{
+            background-color: white;
+            width: 260px;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0 ,0 ,0,0, 0.2);
+        }
+        .product img{
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+        }
+        .orders{
+            color: red;
+            font-size: 18px;
+            cursor: pointer;
+    
+            font-weight: bold;
+
+        }
+        .price{
+            font-size: 18px;
+            font-weight: bold;
+            color: green;
+        }
+        .cart{
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+
+        }
+        </style>
+        <body>
+
+            <div class="header">
+                <div  class="orders" onclick="openOrders()">Orders & Returns
+                    
+                </div>
+                
+                <div class="cart" onclick="openCart()">🛒Cart(<span id="cartCount">0</span>)
+                    
+                </div>
+            </div>
+            
+            <div class="product-row">
+                <div class="product">
+            
+                
+                    <img src="rolex.jpeg" alt="Product Image" width="400" height="400" >
+                    <br>
+                    
+                    
+                        <h2>rolex</h2>
+                        <p>⭐⭐⭐⭐☆ 4.5 </p>
+                         <p class="price">₹9,50,000</p>
+                        
+                        <button class="add-to-cart"onclick="addToCart('rolex','9,50,00','rolex.jpeg')">Add to Cart</button>
+                        <button class="order-button"onclick="orderNow('rolex','9,50,00','rolex.jpeg')"> order</button><br>
+                    </div>
+                    <div class="product">
+
+
+                        <img src="patel phillipe.jpeg" alt="product image" width="400" height="400"><br>
+                        
+                        
+                            <h2>patek phillippe Nautilus</h2>
+                        
+                            <p>⭐⭐⭐⭐⭐ 5 </p>
+                             <p class="price">₹35,00,000</p>
+                            <button class="add-to-cart" onclick="addToCart('patel phillipe','35,00,000','patel phillipe.jpeg')">Add to Cart</button>
+                            <button class="order-button"onclick="orderNow('patel phillipe','35,00,000','patel phillipe.jpeg')"> order</button><br>
+                            </div>
+                            
+<div class="product">
+
+                                <img src="catier.jpeg" alt="product-image" width="400" height="400">
+                                
+                                
+                                    <h2>Catier Santos</h2>
+                                   
+                                    <p>⭐⭐⭐⭐☆ </p>
+                                    <p class="price">₹6,80,000</p>
+                                    <button class="add-to-cart" onclick="addToCart('catier','6,80,000','catier.jpeg')">Add to Cart</button>
+                                    <button class="order-button"onclick="orderNow('catier','6,80,000','catier.jpeg')"> order</button><br>
+                                    
+                                </div>
+<div class="product">
+
+                                    <img src="grand seiko.jpeg" alt="product image" width="400" height="400">
+                                    
+                                
+                                        <h2>Grand Seiko</h2>
+                                    
+                                        <p>⭐⭐⭐⭐☆ 4.5 </p>
+                                        <p class="price">₹4,20,000</p>
+                                    <button class="add-to-cart" onclick="addToCart('grand seiko','4,20,000','grand seiko.jpeg')">Add to Cart</button>
+                                    <button class="order-button"onclick="orderNow('grand seiko','4,20,000','grand seiko.jpeg')"> order</button><br>
+                                    </div>
+
+<div class="product">
+
+                                    
+                                    <img src="breitling.jpeg" alt="product-image" width="400" height="400">
+                                    
+                            
+                                        <h2>Breitling Navitimer</h2>
+                                    
+                                        <p>⭐⭐⭐⭐☆ 4.5 </p>
+                                        <p class="price">₹7,10,000</p>
+                                        <button class="add-to-cart" onclick="addToCart('breitling','7,10,000','breitling.jpeg')">Add to Cart</button>
+                                        <button class="order-button" onclick="orderNow('breitling','7,10,000','breitling.jpeg')"> order</button><br>
+                                    </div>
+                                    </div>
+    <script>
+
+// ADD TO CART
+function addToCart(name, price, image){
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push({
+        name: name,
+        price: price,
+        image: image
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(name + " added to cart 🛒");
+}
+
+// OPEN CART
+function openCart(){
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if(cart.length === 0){
+        alert("Your cart is empty 🛒");
+        return;
+    }
+
+    let message = "Items in your cart:\n\n";
+
+    cart.forEach(function(item, index){
+        message += (index + 1) + ". " + item.name + " - ₹" + item.price + "\n";
+    });
+
+    alert(message);
+}
+
+// ORDER NOW
+function orderNow(name, price, image){
+
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    orders.push({
+        name: name,
+        price: price,
+        image: image
+    });
+
+    localStorage.setItem("orders", JSON.stringify(orders));
+
+    alert("✅ Order placed for " + name);
+}
+
+// OPEN ORDERS
+function openOrders(){
+
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    if(orders.length === 0){
+        alert("No orders placed yet 📦");
+        return;
+    }
+
+    let message = "Your Orders:\n\n";
+
+    orders.forEach(function(item, index){
+        message += (index + 1) + ". " + item.name + " - ₹" + item.price + "\n";
+    });
+
+    alert(message);
+}
+
+</script>
+
+</body>
+</html>

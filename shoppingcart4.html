@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            forgot password
+
+        </title>
+          <link rel="icon" href="logo.png" type="image"/>
+    </head>
+    <style>
+        body{
+            text-align: center;
+            margin-top: 150px;
+            font-family: Arial;
+            background-image: url(bg1.png)
+        }
+input{
+    padding: 8px;
+    text-align: center;
+    
+    margin: 8px;
+
+    width: 220px;
+}
+.form-box{
+    background-image: url(bg1.png);
+    width: 400px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 20px;
+    font-weight: bold;
+    box-shadow: 0 0 15px rgb(226, 4, 4);
+color: red;
+
+    
+}
+button:hover{
+    background-color: drakred;
+}
+#msg{
+    margin-top: 10px;
+    font-weight: bold;
+}
+.form-box h1{
+    color: red;
+    font-weight: bold;
+    font-size: 29px;
+    font-family: Arial;
+}
+.reset{
+    background-color: red;
+    color: black;
+}
+    </style>
+    <body>
+        <form  class="form-box" onsubmit="return false">
+            <h1>Forgot Password</h1>
+
+
+    <input type="text" placeholder="Email or Mobile Number" required><br><br>
+
+ <button style="background-color:red; color: white; " type="button"   onclick="generateOTP()">Send OTP</button><br><br>
+
+    <input style="margin-top: 5px;" type="text" id="otpInput" placeholder="Enter OTP"><br>
+
+    <button style="background-color: red; color: white;" onclick="verifyOTP()">Verify OTP</button><br>
+
+
+
+    <input type="password" id="newPassword" placeholder="New Password" required><br><br>
+    
+    <input type="password"  id="confirmPassword"placeholder="Confirm Password" required><br><br>
+
+
+    <button class="reset" onclick="resetPassword()">Reset Password </button>
+    <p id="msg"></p>
+</form>
+
+          <script>
+
+let generatedOTP;
+let isVerified = false;   // OTP verification flag
+
+function generateOTP() {
+    generatedOTP = Math.floor(100000 + Math.random() * 900000);
+    alert("Your OTP is: " + generatedOTP);
+}
+
+function verifyOTP() {
+    let userOTP = document.getElementById("otpInput").value;
+
+    if (userOTP == generatedOTP) {
+        alert("OTP verified ✅");
+        isVerified = true;
+
+        // Enable password fields
+        document.getElementById("newPassword").disabled = false;
+        document.getElementById("confirmPassword").disabled = false;
+
+    } else {
+        alert("Invalid OTP ❌");
+    }
+}
+
+function resetPassword(){
+
+    if(!isVerified){
+        alert("Please verify OTP first ❌");
+        return;
+    }
+
+    let newPass = document.getElementById("newPassword").value;
+    let confirmPass = document.getElementById("confirmPassword").value;
+
+    if(newPass === "" || confirmPass === ""){
+        alert("Please enter password");
+        return;
+    }
+
+    if(newPass !== confirmPass){
+        alert("Passwords do not match ❌");
+        return;
+    }
+
+    alert("Password Reset Successful ✅  ");
+    alert("proceed through login");
+    
+    window.location.href = "file:///C:/Users/bandr/OneDrive/Desktop/nani/shoppingcart2%20.html";
+}
+
+</script>
+
+</body>
+</html>
